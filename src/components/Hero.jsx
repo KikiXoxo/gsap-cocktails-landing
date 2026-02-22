@@ -27,6 +27,22 @@ const Hero = () => {
       stagger: 0.06,
       delay: 1, // start animation 1s after page loads
     });
+
+    // Animate leaf images
+    gsap
+      .timeline({
+        scrollTrigger: {
+          trigger: '#hero',
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true, // the animation progress will be directly tied to the scrollbar position, which makes it seem more natural. eg if you scroll very quickly, so is the speed of the animation. if you stop scrolling, animation freezes. if you scroll back up, animation reverses. WIth this, animation is not time-based anymore, it is tied to the scrollbar instead.
+        },
+      })
+      .to('.right-leaf', { y: 250 }, 0)
+      .to('.left-leaf', { y: -250 }, 0);
+    // this 3rd parameter is only present because we are using to() inside a timeline, and it signifies when in the timeline the animation should start. In this case, it means start the animation at 'time = 0' of the timeline. We added this because we wanted both animations to happen at the same time at the start.
+    // If we removed that 3rd parameter from both however, then both animtions would happen sequentially, ie left leaf's animation would only begin after right leaf's own ended
+    // You can override timing in various ways in a timeline like we did above eg '+=1' ie start 1s after previous. '-=0.5' ie overlap by 0.5s. '<' ie start at the same time as previous. '>' ie start after previous finishes, you usually don't have to explicitly add this as a timeline is usually sequential in nature by default
   }, []);
 
   return (
