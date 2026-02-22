@@ -43,6 +43,12 @@ const Hero = () => {
     // this 3rd parameter is only present because we are using to() inside a timeline, and it signifies when in the timeline the animation should start. In this case, it means start the animation at 'time = 0' of the timeline. We added this because we wanted both animations to happen at the same time at the start.
     // If we removed that 3rd parameter from both however, then both animtions would happen sequentially, ie left leaf's animation would only begin after right leaf's own ended
     // You can override timing in various ways in a timeline like we did above eg '+=1' ie start 1s after previous. '-=0.5' ie overlap by 0.5s. '<' ie start at the same time as previous. '>' ie start after previous finishes, you usually don't have to explicitly add this as a timeline is usually sequential in nature by default
+
+    // Cleanup function to revert SplitText changes when component unmounts. This is important for SplitText specifically, to prevent memory leaks and ensure that the DOM is not left in an altered state if the component is removed from the page.
+    return () => {
+      heroSplit.revert();
+      paragraphSplit.revert();
+    };
   }, []);
 
   return (
