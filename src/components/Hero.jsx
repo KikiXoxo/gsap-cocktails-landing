@@ -1,4 +1,34 @@
+import { useGSAP } from '@gsap/react';
+import gsap from 'gsap';
+import { SplitText } from 'gsap/all';
+
 const Hero = () => {
+  useGSAP(() => {
+    const heroSplit = new SplitText('.title', { type: 'chars, words' });
+    const paragraphSplit = new SplitText('.subtitle', { type: 'lines' });
+    // ypou can use chars, words or lines for TextSplit
+
+    heroSplit.chars.forEach(char => char.classList.add('text-gradient')); // could have just done this directly in classname below though, but this works too
+
+    // Animate title
+    gsap.from(heroSplit.chars, {
+      yPercent: 100, // begins from 100% below its original height, and then slides up
+      duration: 1.8, // total duration of animation
+      ease: 'expo.out',
+      stagger: 0.06, // delay time between each char's animation
+    });
+
+    // Animate subtitles
+    gsap.from(paragraphSplit.lines, {
+      opacity: 0,
+      yPercent: 100,
+      duration: 1.8,
+      ease: 'expo.out',
+      stagger: 0.06,
+      delay: 1, // start animation 1s after page loads
+    });
+  }, []);
+
   return (
     <>
       <section id='hero' className='noisy'>
